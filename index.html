@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mangosteen Cafe | Indore</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
+
+<style>
+
+/* =============================
+   DARK MOODY THEME
+============================= */
+:root{
+    --bg:#0F0E0E;
+    --surface:#1A1817;
+    --primary:#C67B5C;
+    --accent:#E6A57E;
+    --text:#F5F2ED;
+    --muted:#B8B4AE;
+}
+
+/* =============================
+   GLOBAL
+============================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+section{
+    padding:110px 8%;
+}
+
+h1,h2,h3{
+    font-family:'Playfair Display',serif;
+}
+
+h2{
+    font-size:2.8rem;
+    margin-bottom:25px;
+    text-align:center;
+    color:var(--accent);
+}
+
+/* =============================
+   NAVBAR
+============================= */
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    background:rgba(15,14,14,0.85);
+    backdrop-filter:blur(12px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    z-index:1000;
+    transition:0.3s;
+}
+
+nav.scrolled{
+    box-shadow:0 0 25px rgba(0,0,0,0.6);
+}
+
+nav h3{
+    font-size:1.4rem;
+    letter-spacing:2px;
+}
+
+nav a{
+    text-decoration:none;
+    margin-left:35px;
+    color:var(--text);
+    font-weight:500;
+    position:relative;
+}
+
+nav a::after{
+    content:"";
+    position:absolute;
+    width:0%;
+    height:2px;
+    bottom:-6px;
+    left:0;
+    background:var(--accent);
+    transition:0.3s;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+/* =============================
+   HERO (CINEMATIC DARK)
+============================= */
+.hero{
+    height:100vh;
+    background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') center/cover fixed;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0.7));
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+/* BIG CENTER BRAND */
+.hero h1{
+    font-size:10rem;
+    font-family:'Allura', 'Playfair Display', serif;
+    font-weight:800;
+    letter-spacing:5px;
+    margin-bottom:15px;
+    text-shadow:0 0 25px rgba(198,123,92,0.4);
+}
+
+.hero p{
+    font-size:2.3rem;
+    color:var(--muted);
+    margin-bottom:40px;
+}
+
+button{
+    padding:14px 38px;
+    border:none;
+    border-radius:50px;
+    background:var(--primary);
+    color:white;
+    font-weight:500;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:var(--accent);
+    box-shadow:0 0 20px rgba(198,123,92,0.4);
+}
+
+/* =============================
+   FILTER
+============================= */
+.filter-buttons{
+    text-align:center;
+    height: 30px;
+    margin-bottom:50px;
+}
+
+.filter-buttons button{
+    margin:8px;
+    background:transparent;
+    border:1px solid var(--primary);
+    color:var(--primary);
+}
+
+.filter-buttons button.active,
+.filter-buttons button:hover{
+    background:var(--primary);
+    color:white;
+}
+
+/* =============================
+   MENU GRID
+============================= */
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:40px;
+}
+
+.menu-card{
+    background:var(--surface);
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.4s;
+    box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+
+.menu-card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 15px 35px rgba(198,123,92,0.2);
+}
+
+.menu-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-6px);}
+}
+
+.menu-info{
+    padding:22px;
+}
+
+.menu-info h3{
+    margin-bottom:10px;
+    font-size:1.4rem;
+}
+
+.menu-info p{
+    font-size:0.9rem;
+    color:var(--muted);
+    margin-bottom:12px;
+}
+
+.price{
+    font-weight:600;
+    color:var(--accent);
+}
+
+/* =============================
+   ABOUT
+============================= */
+.about{
+    display:flex;
+    gap:70px;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.about img{
+    flex:1 1 450px;
+    border-radius:25px;
+    width:100%;
+    box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+
+.about-text{
+    flex:1 1 450px;
+}
+
+/* =============================
+   CONTACT
+============================= */
+.contact{
+    background:var(--surface);
+    border-radius:30px;
+    padding:60px;
+}
+
+form{
+    max-width:600px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+input,textarea{
+    padding:15px;
+    border-radius:12px;
+    border:none;
+    background:#242120;
+    color:white;
+}
+
+input:focus,textarea:focus{
+    outline:1px solid var(--primary);
+}
+
+/* =============================
+   FOOTER
+============================= */
+footer{
+    background:#090808;
+    text-align:center;
+    padding:35px;
+    color:var(--muted);
+}
+
+/* =============================
+   SCROLL REVEAL
+============================= */
+.reveal{
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* =============================
+   RESPONSIVE
+============================= */
+@media(max-width:768px){
+    .hero h1{font-size:3rem;}
+}
+
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+    <h3>Mangosteen Cafe</h3>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <canvas id="bg-anim" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none;"></canvas>
+    <div class="hero-content reveal" style="position:relative;z-index:2;">
+        <h1>Mangosteen</h1>
+        <p>Where Flavor Meets Ambience</p>
+        <button onclick="document.getElementById('menu').scrollIntoView()">Explore Menu</button>
+    </div>
+</section>
+
+<section id="menu">
+    <h2 class="reveal">Signature Dishes</h2>
+
+    <div class="filter-buttons reveal">
+        <button class="active" onclick="filterMenu('all',this)">All</button>
+        <button onclick="filterMenu('pizza',this)">Pizza</button>
+        <button onclick="filterMenu('pasta',this)">Pasta</button>
+        <button onclick="filterMenu('main',this)">Main Course</button>
+        <button onclick="filterMenu('drinks',this)">Drinks</button>
+        <button onclick="filterMenu('dessert',this)">Desserts</button>
+    </div>
+
+    <div class="menu-grid">
+        <div class="menu-card pizza reveal">
+            <img src="/Gemini_Generated_Image_4bl9mr4bl9mr4bl9.png">
+            <div class="menu-info">
+                <h3>Chicken Pepperoni</h3>
+                <p>Mozzarella, chicken pepperoni, chili oil</p>
+                <div class="price">₹680</div>
+            </div>
+        </div>
+
+        <div class="menu-card pasta reveal">
+            <img src="/Gemini_Generated_Image_9xfl9y9xfl9y9xfl.png">
+            <div class="menu-info">
+                <h3>Aglio Olio</h3>
+                <p>Garlic, olive oil, chili flakes</p>
+                <div class="price">₹450</div>
+            </div>
+        </div>
+
+        <div class="menu-card main reveal">
+            <img src="/rouladde.png">
+            <div class="menu-info">
+                <h3>Chicken Roulade</h3>
+                <p>Spinach & feta stuffing</p>
+                <div class="price">₹610</div>
+            </div>
+        </div>
+
+        <div class="menu-card drinks reveal">
+            <img src="/mojito.png">
+            <div class="menu-info">
+                <h3>Virgin Mojito</h3>
+                <p>Mint & lime</p>
+                <div class="price">₹250</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="about reveal">
+    <img src="/Gemini_Generated_Image_80lrjq80lrjq80lr.png">
+    <div class="about-text">
+        <h2>About Mangosteen</h2>
+        <p>
+        In a city that never stops tasting new flavors, Mangosteen found its rhythm in warmth.
+
+Tucked away in the calm stretch of Bicholi Mardana, Mangosteen Cafe was never meant to be just another dining address. It was envisioned as a space a pause above the everyday rush where conversations stretch longer than planned, where the glow of soft lighting feels intentional, and where food carries both comfort and craft.
+
+From the very first glance, Mangosteen sets a tone. The softly illuminated signage against textured walls, the subtle greenery framing intimate tables, and the gentle rooftop breeze in the evenings everything is curated to make you feel unhurried. Guests often speak of the ambience first. The calm. The aesthetic. The feeling of being somewhere that balances sophistication with ease.
+
+But Mangosteen is not only about atmosphere it’s about flavor that feels thoughtful.
+
+The menu reflects a love for global cuisine, interpreted through comfort and familiarity. From generously layered pizzas and perfectly cooked aglio olio to crowd-favorite loaded nachos and refreshing mojitos, every dish is plated with intention. The ingredients are balanced, the portions satisfying, and the presentation quietly refined. It’s the kind of food that complements conversation rather than overpowering it.
+
+Regulars return not only for the flavors but for the hospitality. Reviews often mention the attentive service, the warmth of the staff, and the way recommendations feel personal rather than scripted. At Mangosteen, hospitality isn’t performative it’s part of the culture.
+
+Evenings here unfold slowly. The lighting softens, the rooftop energy settles into a gentle hum, and tables fill with laughter, dates, family dinners, and unplanned catchups. It’s a place that adapts to the mood of its guests relaxed enough for quiet reflection, vibrant enough for celebration.
+
+Mangosteen Cafe stands at the intersection of experience and simplicity. It doesn’t chase excess; it perfects atmosphere. It doesn’t overwhelm with complexity; it refines comfort. It’s where good food, calm ambience, and genuine hospitality come together naturally.
+
+More than a cafe, Mangosteen is an evening ritual for many. A familiar glow. A trusted table. A space where taste meets tranquility.
+
+And once you’ve experienced it, you don’t just remember the dishes you remember how it felt to be there.
+        </p>
+    </div>
+</section>
+
+<section id="contact" class="contact reveal">
+    <h2>Reserve a Table</h2>
+    <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <textarea rows="4" placeholder="Message"></textarea>
+        <button type="submit">Book Now</button>
+    </form>
+</section>
+
+<footer>
+    © 2026 Mangosteen Cafe | Located in Bicholi Mardana, Indore
+</footer>
+
+<script>
+
+/* NAVBAR SHADOW */
+window.addEventListener('scroll',()=>{
+    document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+});
+
+/* FILTER */
+function filterMenu(category,btn){
+    let cards=document.querySelectorAll('.menu-card');
+    let buttons=document.querySelectorAll('.filter-buttons button');
+
+    buttons.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+
+    cards.forEach(card=>{
+        if(category==='all'||card.classList.contains(category)){
+            card.style.display='block';
+        }else{
+            card.style.display='none';
+        }
+    });
+}
+
+/* SCROLL REVEAL */
+function reveal(){
+    let reveals=document.querySelectorAll('.reveal');
+    reveals.forEach(el=>{
+        let windowHeight=window.innerHeight;
+        let elementTop=el.getBoundingClientRect().top;
+        if(elementTop<windowHeight-120){
+            el.classList.add('active');
+        }
+    });
+}
+window.addEventListener('scroll',reveal);
+reveal();
+
+// =============================
+// ANIMATED BACKGROUND EFFECT
+// =============================
+const hero = document.getElementById('home');
+const canvas = document.getElementById('bg-anim');
+let ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+    canvas.width = hero.offsetWidth;
+    canvas.height = hero.offsetHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function addParticle(x, y) {
+    const colorArr = ['#C67B5C', '#E6A57E', '#F5F2ED', '#B8B4AE'];
+    particles.push({
+        x,
+        y,
+        r: Math.random()*18+8,
+        alpha: 1,
+        dx: (Math.random()-0.5)*2,
+        dy: (Math.random()-0.5)*2,
+        color: colorArr[Math.floor(Math.random()*colorArr.length)]
+    });
+}
+
+function animateParticles() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(let i=particles.length-1;i>=0;i--){
+        let p=particles[i];
+        ctx.save();
+        ctx.globalAlpha=p.alpha;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,2*Math.PI);
+        ctx.fillStyle=p.color;
+        ctx.shadowColor=p.color;
+        ctx.shadowBlur=18;
+        ctx.fill();
+        ctx.restore();
+        p.x+=p.dx;
+        p.y+=p.dy;
+        p.alpha-=0.018;
+        p.r*=0.98;
+        if(p.alpha<=0.02||p.r<2){
+            particles.splice(i,1);
+        }
+    }
+    requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+hero.addEventListener('mousemove',e=>{
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    for(let i=0;i<2;i++) addParticle(x, y);
+});
+
+hero.addEventListener('mouseleave',()=>{
+    particles=[];
+});
+
+</script>
+
+</body>
+</html>
