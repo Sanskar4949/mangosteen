@@ -317,6 +317,103 @@ footer{
     .hero h1{font-size:3rem;}
 }
 
+/* Enhanced mobile responsiveness */
+@media (max-width: 768px) {
+    section {
+        padding: 60px 4%;
+    }
+    nav {
+        padding: 14px 4%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    nav h3 {
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+    }
+    nav div {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 8px;
+    }
+    nav a {
+        margin-left: 0;
+        margin-right: 18px;
+        font-size: 1rem;
+    }
+    .hero {
+        height: 70vh;
+        min-height: 340px;
+        background-attachment: scroll;
+        padding-top: 80px;
+    }
+    .hero-content {
+        padding: 0 2%;
+    }
+    .hero h1 {
+        font-size: 2.2rem;
+        letter-spacing: 2px;
+    }
+    .hero p {
+        font-size: 1.1rem;
+        margin-bottom: 22px;
+    }
+    button {
+        padding: 10px 22px;
+        font-size: 1rem;
+    }
+    .filter-buttons {
+        height: auto;
+        margin-bottom: 30px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        justify-content: center;
+    }
+    .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+    .menu-card img {
+        height: 140px;
+    }
+    .menu-info {
+        padding: 14px;
+    }
+    .about {
+        flex-direction: column;
+        gap: 28px;
+        padding: 0;
+    }
+    .about img, .about-text {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+    .contact {
+        padding: 30px 4%;
+        border-radius: 18px;
+    }
+    form {
+        gap: 12px;
+    }
+    input, textarea {
+        padding: 10px;
+        font-size: 1rem;
+    }
+    h2 {
+        font-size: 1.6rem;
+    }
+    h3 {
+        font-size: 1.1rem;
+    }
+    footer {
+        padding: 18px;
+        font-size: 0.9rem;
+    }
+}
+
 </style>
 </head>
 <body>
